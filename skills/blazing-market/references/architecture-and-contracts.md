@@ -107,3 +107,11 @@ This rule does not remove tests or change verification permissions.
 - Keep portable, diagnostic, test and optimized build surfaces distinct when
   they have different contracts. Incompatible artifacts should be reported,
   not silently treated as matching production evidence.
+
+## Before adding state or a component
+
+Trace producer → semantic owner → state writer → consumers → reset/recovery.
+Name the case the existing owner cannot handle, the smaller change considered
+and why the proposed boundary is necessary. Reject a second source of truth.
+Read the nearest architecture document when present. Update it when ownership,
+public contracts or non-obvious invariants change.

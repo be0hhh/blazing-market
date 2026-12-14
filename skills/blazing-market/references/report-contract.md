@@ -68,3 +68,11 @@ Truncation in displayed output must be labeled and narrowed on the next read;
 retain complete logs for selected checks. Do not use empty error excerpts as
 proof of success. Avoid unsupported precision in latency, placement, readiness
 and financial conclusions.
+
+## Review coverage
+
+For substantive changes report the assessment and resulting review scope,
+independent specialties actually covered, unresolved findings and unavailable
+reviewers. Distinguish missing coverage from project overrides. For material
+tests state the fault, expected result and independent source of that result.
+Label inspection alone `static-only` even if test code was added.

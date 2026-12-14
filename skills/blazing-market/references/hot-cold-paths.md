@@ -117,3 +117,14 @@ constraints and independent author/reviewer responsibilities intact.
   operations when user/project explicitly identifies the market/trading system
   as LOW LATENCY, or explicitly selects that profile. H0, market data or “fast”
   alone is insufficient; clarify unclear intent and preserve project scope.
+
+## Memory cost per event
+
+Compare the before/after working set, cache lines touched per event and
+dependent loads for the selected workload. State alignment and line-size
+assumptions. Choose SoA for field-wise access or compact AoS for fields
+consumed together when the observed access pattern supports it. Identify
+who refreshes or invalidates precomputed data across session changes.
+Inspect matching machine code when available within permissions. Structure
+size and estimated line touches cannot establish cache misses or latency.
+Report measured misses and timing separately with workload and provenance.

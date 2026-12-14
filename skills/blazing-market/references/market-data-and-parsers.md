@@ -48,7 +48,8 @@
 ## Semantic correctness gate
 
 Apply to actual live-event changes and to offline computations whose result
-contract is consumed by live code:
+contract is consumed by live code. The price validity rule also applies to
+standalone replay, even when no live code consumes its results.
 
 - **Identity and order:** event/update/sequence IDs, duplicates, out-of-order
   delivery, gaps, source/session epoch and reconnect boundaries.
@@ -56,9 +57,15 @@ contract is consumed by live code:
   ordering and readiness. Do not universally require a snapshot before any
   delta processing or assume a globally safe recovery action. Preserve the
   venue's and owning consumer's declared semantics.
-- **Time/freshness:** exchange event/processing time, local receive time and
-  monotonic elapsed time are distinct clock domains. Preserve units,
-  precision, skew assumptions, warm-up, stale thresholds and generation.
+- **Time:** distinguish exchange event and processing time, local receive time
+  and monotonic elapsed time. Preserve units, precision and clock domains.
+- **Price validity:** in live and replay, require an initialized value, a
+  valid stream, session and generation, and no unresolved gap, reset or
+  owner invalidation. Silence alone does not invalidate a price. Unless an
+  explicit project contract requires it, never introduce TTL, quote age,
+  clock comparison or cross-source or cross-leg timestamp skew to accept,
+  reject, expire, filter or rank prices. Event times can order events,
+  place candles and establish recovery watermarks or contract/rate validity.
 - **Numeric meaning:** price/size scaling, tick and lot increments, rounding,
   signedness, sentinels, range, overflow, decimal conversion and minimum
   constraints where applicable. Avoid unannounced floating-point semantic

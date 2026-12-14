@@ -38,7 +38,7 @@ relevant bounded runtime and ownership sections without inventing an order path.
 
 - Keep deterministic strategy decisions and declared stream requirements with
   the strategy owner, not hidden in parser/transport or UI adapters.
-- Check no-lookahead causality, event availability, freshness, primary/optional
+- Check no-lookahead causality, event availability, price validity, primary/optional
   inputs and reload semantics. Preserve trading decisions across replay/live
   under explicitly equivalent inputs; a backtest result is not live proof.
 - When relevant, include fees, funding, spread, slippage, tick/lot/size, order
@@ -52,20 +52,23 @@ relevant bounded runtime and ownership sections without inventing an order path.
 - Separate strategy intent, admission/reservation, local acceptance, terminal
   submission, venue ACK, reject, partial fill, complete fill and cancel.
   A send or local acceptance is never equivalent to an exchange fill.
-- Enforce this **pre-submit ordering** at the actual selected runtime/venue
-  boundary, without merging the separate owners:
-  1. Produce a deterministic, bounded order/cancel intent.
-  2. Check exact account and product, source/session generations, native
-     capability and readiness, unique ID availability, bounded command and
-     feedback capacity, and the owning risk/quota/admission decision.
-  3. Install canonical current-run intent and reserve correlation/obligations
-     **before the first submission**; do not create a second authority for
-     pending IDs or economic state in the session/transport layer.
-  4. Validate the selected native session, identity, route and remaining
-     capacity at its producer/transport owner, then patch the prepared bounded
-     payload and perform the actual terminal write.
-  5. Track local acceptance, transport/terminal disposition, exchange ACK or
-     reject, fills, cancellation and reconciliation as distinct facts.
+- Apply [event-driven price validity](market-data-and-parsers.md) consistently
+  to live decisions and replay. Follow an explicit project policy if provided.
+- Before sending a bounded intent, establish account, product, route,
+  capabilities, session and source generations, readiness, risk and quota
+  admission, available identifiers where required, command and feedback
+  capacity, response correlation and coverage of financial obligations.
+  Define how uncertain writes will be reconciled. Keep transport separate
+  from the canonical order and accounting owners.
+- Local commit may precede or follow submission. Prove no event loss,
+  double spending or duplicate application across callbacks and crashes.
+  For send → fill → commit → ACK, show how the early fill is retained
+  and applied exactly once, or prove this interleaving impossible.
+  If that proof is missing, reject the design.
+- Distinguish proven non-submission from ambiguous delivery. Only unwind
+  unsent reservations on proof under the owner's contract. Reconcile ACK,
+  rejection, partial fills, cancellation and duplicate reports in any
+  supported order, including fills before ACK and recovery after reconnect.
 - Preserve client/exchange order IDs, idempotency/correlation and source epochs
   across ACK/fill/cancel races, duplicates and reconnect. Unknown, partially
   written or timed-out outcomes do **not** grant automatic resend, ID reuse,

@@ -117,10 +117,12 @@ Trace the complete relevant closure, not a boolean configuration field:
 3. Actual runtime callback/parser and typed normalized payload.
 4. Source/session/auth/metadata/capacity gates, where applicable.
 5. Producer publication and direct consumer readiness.
-6. For orders, exact authorized account/product/session generations, unique
-   identifier availability, bounded command/feedback capacity, authorized
-   risk admission and canonical pre-submit intent/correlation reservation,
-   then prepared terminal send and distinct local/venue outcomes.
+6. For orders, exact authorized account/product/session generations, required
+   identifiers, bounded command and feedback capacity, risk admission,
+   guaranteed correlation and obligation coverage before terminal send.
+   Distinguish unsent, uncertain, locally accepted and venue outcomes.
+   Apply the [order lifecycle](runtime-and-execution.md#order-and-financial-lifecycle)
+   to early fills and either local commit ordering.
 
 Distinguish public market-data support, private user events, account
 reconciliation, terminal order capability and full trader readiness. One
